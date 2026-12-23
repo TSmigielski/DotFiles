@@ -1,8 +1,19 @@
--- Rules
+local noOpacityClasses = {
+   "com.gabm.satty",
+   "com.github.PintaProject.Pinta",
+   "gimp",
+   "krita",
+   "org.godotengine.Editor",
+   "pinta",
+   "Unity"
+}
+
 hl.window_rule({
    name = "ContextMenu",
    match = {
-      tag = "contextMenu"
+      float = true,
+      class = "^$",
+      title = "^$"
    },
    no_blur = true,
    rounding = 0,
@@ -12,7 +23,7 @@ hl.window_rule({
 hl.window_rule({
    name = "NoOpacity",
    match = {
-      tag = "noOpacity"
+      class = table.concat(noOpacityClasses, "|")
    },
    no_blur = true,
    opacity = "1 override"
@@ -35,56 +46,12 @@ hl.window_rule({
    }
 })
 
--- Tag assignements
-hl.window_rule({
-   name = "ContextMenuUpgrade",
-   tag = "+contextMenu",
-   match = {
-      float = true,
-      class = "^$",
-      title = "^$"
-   }
-})
-
 hl.window_rule({
    name = "Unity",
    match = {
       class = "Unity"
    },
-   tag = "+noOpacity",
    no_initial_focus = true
-})
-
-hl.window_rule({
-   name = "Gimp",
-   match = {
-      class = "gimp"
-   },
-   tag = "+noOpacity"
-})
-
-hl.window_rule({
-   name = "Krita",
-   match = {
-      class = "krita"
-   },
-   tag = "+noOpacity"
-})
-
-hl.window_rule({
-   name = "Pinta",
-   match = {
-      class = "pinta|com.github.PintaProject.Pinta"
-   },
-   tag = "+noOpacity"
-})
-
-hl.window_rule({
-   name = "Godot",
-   match = {
-      class = "org.godotengine.Editor"
-   },
-   tag = "+noOpacity"
 })
 
 hl.window_rule({
@@ -92,7 +59,6 @@ hl.window_rule({
    match = {
       class = "com.gabm.satty"
    },
-   tag = "+noOpacity",
    float = true
 })
 
@@ -113,7 +79,6 @@ hl.window_rule({
    }
 })
 
--- Other
 hl.window_rule({
    name = "PcManFmFloat",
    match = {

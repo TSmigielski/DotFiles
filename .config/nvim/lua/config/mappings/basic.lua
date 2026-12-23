@@ -13,8 +13,8 @@ vim.keymap.set("n", "<A-k>", "<C-w>k")
 vim.keymap.set("n", "<A-l>", "<C-w>l")
 
 -- Move selected lines
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", Desc("Move selected text down a line"))
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", Desc("Move selected text up a line"))
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", SDesc("Move selected text down a line"))
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", SDesc("Move selected text up a line"))
 
 -- Register shenanigans
 vim.keymap.set("x", "<leader>p", [["_dP]], Desc("Paste without losing register"))
@@ -30,6 +30,6 @@ vim.keymap.set("n", "Q", "<nop>") -- Disable Q
 vim.keymap.set("n", "J", "mzJ`z") -- Keep cursor in place during J
 vim.keymap.set("n", "ghs", ":help <C-r><C-w><CR>", Desc("Goto help files (bottom)"))
 vim.keymap.set("n", "ghh", ":vert help <C-r><C-w><CR>", Desc("Goto help files (right)"))
-vim.keymap.set("n", "<leader>q", ":copen<CR>", Desc("Open quickfix list"))
-vim.keymap.set("n", "<leader>Q", ":cclose<CR>", Desc("Close quickfix list"))
-vim.keymap.set("n", "<leader>h", ":set hlsearch!<CR>", Desc("Toggle search highlight"))
+vim.keymap.set("n", "<leader>q", "<Cmd>copen<CR>", Desc("Open quickfix list"))
+vim.keymap.set("n", "<leader>Q", "<Cmd>cclose<CR>", Desc("Close quickfix list"))
+vim.keymap.set("n", "<leader>h", "<Cmd>set hlsearch!<CR>", Desc("Toggle search highlight"))

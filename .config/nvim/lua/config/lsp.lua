@@ -12,6 +12,7 @@ vim.lsp.config("avalonia", {
 
 -- Non Mason managed servers
 vim.lsp.enable("avalonia")
+vim.lsp.enable("tsc")
 
 -- Show diagnostics as lines below the code instead of at the end of the line
 vim.diagnostic.config({

@@ -1,7 +1,8 @@
 hl.monitor({
    output = "DP-1",
    mode = "2560x1440@170",
-   position = "1920x-360"
+   position = "1920x-360",
+   supports_hdr = -1
 })
 
 hl.monitor({
