@@ -20,6 +20,27 @@ return {
       keys = {
          { "<Leader>vc", ":DiffviewFileHistory<CR>", desc = "Commit history", silent = true },
          { "<Leader>vf", ":DiffviewFileHistory %<CR>", desc = "File history", silent = true },
+      },
+      opts = {
+         keymaps = {
+            file_history_panel = {
+               {
+                  "n",
+                  "y",
+                  function()
+                     -- Same as the built-in copy_hash, but defaults to the system clipboard
+                     local view = require("diffview.lib").get_current_view()
+                     local item = view and view.panel:get_item_at_cursor()
+                     if item and item.commit and item.commit.hash then
+                        local reg = vim.v.register == '"' and "+" or vim.v.register
+                        vim.fn.setreg(reg, item.commit.hash)
+                        vim.notify(("Copied '%s' to register '%s'"):format(item.commit.hash, reg))
+                     end
+                  end,
+                  { desc = "Copy the commit hash to the clipboard" }
+               }
+            }
+         }
       }
    },
 

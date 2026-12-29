@@ -64,6 +64,7 @@ return {
                   { icon = " ", key = "g", desc = "Live Grep", action = ":lua Snacks.dashboard.pick('live_grep')" },
                   { icon = " ", key = "o", desc = "Old Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
                   { icon = " ", key = "G", desc = "Git", action = ":Git | only" },
+                  { icon = " ", key = "h", desc = "Git history", action = ":DiffviewFileHistory" },
                   { icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
                   { icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy", enabled = package.loaded.lazy ~= nil },
                   { icon = " ", key = "q", desc = "Quit", action = ":qa" },
