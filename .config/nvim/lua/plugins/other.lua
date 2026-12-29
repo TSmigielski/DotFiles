@@ -11,7 +11,13 @@ return {
 
    {
       "tpope/vim-fugitive",
-      cmd = { "G", "Git", "Gedit", "Gsplit", "Gdiffsplit", "Gvdiffsplit", "Gread", "Gwrite", "Ggrep", "Glgrep", "GMove", "GDelete", "GBrowse" }
+      cmd = { "G", "Git", "Gedit", "Gsplit", "Gdiffsplit", "Gvdiffsplit", "Gread", "Gwrite", "Ggrep", "Glgrep", "GMove", "GDelete", "GBrowse" },
+      config = function()
+         -- Same as fugitive's own definitions, but a bare :G / :Git opens the status in a new tab
+         for _, name in ipairs({ "G", "Git" }) do
+            vim.cmd(([[command! -bang -nargs=? -range=-1 -complete=customlist,fugitive#Complete %s exe fugitive#Command(<line1>, <count>, +"<range>", <bang>0, empty(<q-args>) && empty("<mods>") ? "tab" : "<mods>", <q-args>)]]):format(name))
+         end
+      end
    },
 
    {
