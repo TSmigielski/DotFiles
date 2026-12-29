@@ -33,8 +33,8 @@ vim.api.nvim_create_augroup("CursorLine", { clear = true })
 vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter", "FocusGained" }, {
    group = "CursorLine",
    callback = function()
-      -- Check if the current window is a floating window
-      if (vim.api.nvim_win_get_config(0).relative == "") then
+      -- Check if the current window is a floating window (the dashboard has no cursorline either)
+      if (vim.api.nvim_win_get_config(0).relative == "" and vim.bo.filetype ~= "snacks_dashboard") then
          vim.wo.cursorline = true
       end
    end
