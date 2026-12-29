@@ -13,9 +13,9 @@ return {
       }
    },
    keys = {
-      { "<Leader>tt", ":Trouble diagnostics toggle<CR>", desc = "Toggle diagnostics" },
+      { "<Leader>dt", ":Trouble diagnostics toggle<CR>", desc = "Trouble diagnostics" },
       {
-         "<Leader>ts",
+         "<Leader>ds",
          function()
             local trouble = require("trouble")
             if (trouble.is_open("lsp")) then
@@ -25,10 +25,10 @@ return {
             end
             trouble.toggle("symbols")
          end,
-         desc = "Toggle symbols"
+         desc = "Trouble symbols"
       },
       {
-         "<Leader>tl",
+         "<Leader>dl",
          function()
             local trouble = require("trouble")
             local lsp = {
@@ -44,16 +44,16 @@ return {
             end
             trouble.toggle(lsp)
          end,
-         desc = "Toggle definitions"
+         desc = "Trouble definitions"
       },
       {
-         "<Leader>tc",
+         "<Leader>dc",
          function()
             local trouble = require("trouble")
             trouble.close("lsp")
             trouble.close("symbols")
          end,
-         desc = "Close windows"
+         desc = "Close Trouble definitions/symbols"
       }
    }
 }

@@ -34,3 +34,11 @@ vim.opt.splitright = true
 vim.opt.splitbelow = true
 
 vim.opt.winborder = "rounded" -- Default border for floating windows
+
+vim.opt.diffopt = {
+   "internal", "filler", "closeoff", "vertical",
+   "algorithm:histogram",
+   "indent-heuristic",
+   "linematch:60",   -- aligns changed lines within a hunk properly
+   "inline:word",    -- highlights changed words (nvim 0.12+; "inline:char" is finer)
+}

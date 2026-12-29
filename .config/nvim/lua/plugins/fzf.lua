@@ -5,7 +5,25 @@ return {
    cmd = "FzfLua",
    config = function ()
       local fzf = require("fzf-lua")
-      fzf.setup()
+      fzf.setup({
+         keymap = {
+            builtin = {
+               true, -- Inherit fzf-lua's default binds
+               ["<M-j>"] = "preview-down",
+               ["<M-k>"] = "preview-up",
+               -- Not <M-J>, since fzf-lua lowercases keys and it would collide with <M-j>
+               ["<M-S-j>"] = "preview-half-page-down",
+               ["<M-S-k>"] = "preview-half-page-up"
+            },
+            fzf = {
+               true,
+               ["alt-j"] = "preview-down",
+               ["alt-k"] = "preview-up",
+               ["alt-J"] = "preview-half-page-down",
+               ["alt-K"] = "preview-half-page-up"
+            }
+         }
+      })
       fzf.register_ui_select()
    end,
    keys = {

@@ -55,6 +55,7 @@ return {
    opts = {
       options = {
          icons_enabled = true,
+         always_show_tabline = false,
          theme = "codedark",
          component_separators = "",
          section_separators = "",
@@ -88,6 +89,28 @@ return {
             -- }
          },
          lualine_y = getLineY(nil)
+      },
+      tabline = {
+         lualine_a = {
+            {
+               "tabs",
+               mode = 1, -- Name only (2 = number + name)
+               path = 0, -- Just the file name
+               max_length = function() return vim.o.columns end,
+               fmt = function(name, context)
+                  -- Name diffview tabs by their view instead of the internal panel buffer
+                  for _, buf in ipairs(vim.fn.tabpagebuflist(context.tabnr)) do
+                     local ft = vim.bo[buf].filetype
+                     if ft == "DiffviewFileHistory" then
+                        return "Git history"
+                     elseif ft == "DiffviewFiles" then
+                        return "Git diff"
+                     end
+                  end
+                  return name
+               end
+            }
+         }
       },
       inactive_sections = {
          lualine_x = {

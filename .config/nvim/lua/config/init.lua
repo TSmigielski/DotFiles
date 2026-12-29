@@ -1,4 +1,5 @@
 require("config.options")
+require("config.highlights")
 require("config.autocommands")
 require("config.filetypes")
 require("config.lsp")

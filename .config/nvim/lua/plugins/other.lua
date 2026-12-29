@@ -15,6 +15,15 @@ return {
    },
 
    {
+      "dlyongemallo/diffview.nvim",
+      cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFocusFiles", "DiffviewRefresh", "DiffviewFileHistory" },
+      keys = {
+         { "<Leader>vc", ":DiffviewFileHistory<CR>", desc = "Commit history", silent = true },
+         { "<Leader>vf", ":DiffviewFileHistory %<CR>", desc = "File history", silent = true },
+      }
+   },
+
+   {
       "prettier/vim-prettier",
       keys = "<Leader>p",
       cmd = { "Prettier", "PrettierAsync", "PrettierPartial", "PrettierFragment", "PrettierVersion", "PrettierCli", "PrettierCliPath", "PrettierCliVersion" }
@@ -62,12 +71,25 @@ return {
    {
       "uga-rosa/ccc.nvim",
       event = { "BufReadPre", "BufNewFile" },
-      opts = {
-         highlighter = {
-            auto_enable = true,
-            lsp = true
+      opts = function()
+         local ccc = require("ccc")
+         return {
+            highlighter = {
+               auto_enable = true,
+               lsp = true
+            },
+            inputs = {
+               ccc.input.hsl,
+               ccc.input.rgb
+            },
+            outputs = {
+               ccc.output.hex
+            },
+            mappings = {
+               ["<Tab>"] = ccc.mapping.cycle_input_mode
+            }
          }
-      },
+      end,
       keys = {
          { "<Leader>c", ":CccPick<Cr>", desc = "Color picker" }
       }

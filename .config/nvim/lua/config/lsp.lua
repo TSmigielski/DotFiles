@@ -20,9 +20,12 @@ vim.diagnostic.config({
    virtual_lines = true
 })
 
-vim.keymap.set("n", "<Leader>u", function()
+vim.keymap.set("n", "<Leader>dv", function()
    vim.diagnostic.config({ virtual_lines = not vim.diagnostic.config().virtual_lines })
 end, { desc = "Toggle diagnostic lines" })
+
+vim.keymap.set("n", "<Leader>dn", function() vim.diagnostic.jump({ count = 1 }) end, { desc = "Next diagnostic" })
+vim.keymap.set("n", "<Leader>dp", function() vim.diagnostic.jump({ count = -1 }) end, { desc = "Previous diagnostic" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
    desc = "LSP actions",
@@ -69,10 +72,11 @@ local mappings = {
    ["<CS-j>"] = cmp.mapping(cmp.mapping.scroll_docs(1), { "i", "c" }),
    ["<CS-k>"] = cmp.mapping(cmp.mapping.scroll_docs(-1), { "i", "c" }),
    ["<Tab>"] = cmp.mapping(function(fallback)
-      if luasnip.locally_jumpable(1) then
-         luasnip.jump(1)
-      elseif cmp.visible() then
+      -- Completion takes priority, so Tab inside a snippet still accepts the open menu
+      if cmp.visible() then
          cmp.confirm()
+      elseif luasnip.locally_jumpable(1) then
+         luasnip.jump(1)
       else
          fallback()
       end

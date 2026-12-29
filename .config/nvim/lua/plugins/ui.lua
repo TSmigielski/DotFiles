@@ -25,7 +25,25 @@ return {
       "lewis6991/gitsigns.nvim",
       event = { "BufReadPre", "BufNewFile" },
       opts = {
-         sign_priority = 100
+         sign_priority = 100,
+         diff_opts = {
+            algorithm = "histogram",
+            indent_heuristic = true,
+            linematch = 60
+         }
+      },
+      keys = {
+         { "<Leader>vH", ":Gitsigns preview_hunk<CR>",        desc = "Preview hunk" },
+         { "<Leader>vh", ":Gitsigns preview_hunk_inline<CR>", desc = "Preview hunk inline" },
+         { "<Leader>vn", ":Gitsigns nav_hunk next<CR>",       desc = "Next hunk" },
+         { "<Leader>vp", ":Gitsigns nav_hunk prev<CR>",       desc = "Previous hunk" },
+         { "<Leader>vN", ":Gitsigns nav_hunk last<CR>",       desc = "Last hunk" },
+         { "<Leader>vP", ":Gitsigns nav_hunk first<CR>",      desc = "First hunk" },
+         { "<Leader>vb", ":Gitsigns blame_line<CR>",          desc = "Blame inline" },
+         { "<Leader>vB", ":Gitsigns blame<CR>",               desc = "Blame" },
+         { "<Leader>va", ":Gitsigns toggle_word_diff<CR>",    desc = "Diff (added)" },
+         { "<Leader>vd", ":Gitsigns toggle_deleted<CR>",      desc = "Diff (deleted)" },
+         { "<Leader>vs", ":Gitsigns select_hunk<CR>",         desc = "Stage selection",    mode = { "o", "x" } }
       }
    },
 
@@ -33,28 +51,6 @@ return {
       "folke/snacks.nvim",
       priority = 800,
       lazy = false,
-      init = function()
-         -- Hide the cursor while on the dashboard
-         local default_guicursor = vim.o.guicursor
-         local function hide_cursor()
-            -- Set here, since loading a colorscheme clears custom highlights
-            vim.api.nvim_set_hl(0, "HiddenCursor", { blend = 100, nocombine = true })
-            vim.o.guicursor = "a:HiddenCursor"
-         end
-
-         -- Snacks sets up the dashboard buffer with all events ignored, so FileType/BufEnter
-         -- don't fire when it opens; SnacksDashboardOpened covers that case
-         vim.api.nvim_create_autocmd("User", { pattern = "SnacksDashboardOpened", callback = hide_cursor })
-         vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
-            callback = function()
-               if vim.bo.filetype == "snacks_dashboard" then
-                  hide_cursor()
-               else
-                  vim.o.guicursor = default_guicursor
-               end
-            end
-         })
-      end,
       opts = {
          bigfile = {
             enabled = true

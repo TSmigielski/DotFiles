@@ -18,6 +18,7 @@
 	rebase = true
 
 [diff]
+   algorithm = histogram
 	prompt = true
 	tool = nvimdiff
 
