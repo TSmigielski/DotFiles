@@ -33,8 +33,10 @@ hl.window_rule({
 hl.window_rule({
    name = "FloatingWindows",
    match = {
-      float = true
+      float = true,
+      xwayland = false
    },
+   -- Within a session; floatingSizes.lua persists sizes across restarts
    persistent_size = true,
    move = {
       "min(cursor_x+50, monitor_w-window_w-50)",
